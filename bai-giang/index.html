@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bộ Slide Tella 5 Phút · DS Thương Academy</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800;900&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      background: radial-gradient(ellipse 90% 70% at 50% 25%, #133566, #050c18 78%);
+      color: #fff9ee;
+    }
+    .card {
+      width: 100%; max-width: 400px; background: rgba(15, 31, 54, 0.94);
+      border: 1px solid rgba(111, 168, 255, 0.28); border-radius: 24px; padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); text-align: center;
+    }
+    .logo {
+      width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 16px;
+      background: linear-gradient(135deg, #ffd23f, #f5c04a); color: #050c18;
+      font-weight: 900; font-size: 20px; display: grid; place-items: center;
+    }
+    h1 { margin: 0 0 6px; font-size: 19px; font-weight: 900; }
+    p { margin: 0 0 18px; font-size: 13px; color: #a9c2e6; }
+    input[type="password"] {
+      width: 100%; text-align: center; font-size: 24px; font-weight: 900; letter-spacing: 6px;
+      padding: 12px 16px; border-radius: 14px; border: 1.5px solid rgba(111, 168, 255, 0.35);
+      background: #081220; color: #ffd23f; margin-bottom: 12px;
+    }
+    input[type="password"]:focus { outline: none; border-color: #f5c04a; }
+    .rem { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12.5px; color: #a9c2e6; margin-bottom: 14px; cursor: pointer; }
+    .err {
+      display: none; padding: 9px 12px; border-radius: 10px;
+      background: rgba(245, 192, 74, 0.16); border: 1px solid rgba(245, 192, 74, 0.45);
+      color: #ffd23f; font-size: 12.5px; font-weight: 700; margin-bottom: 12px;
+    }
+    .err.on { display: block; }
+    button {
+      width: 100%; border: 0; border-radius: 999px; padding: 12px 18px; font: inherit;
+      font-size: 14.5px; font-weight: 800; cursor: pointer;
+      background: linear-gradient(135deg, #ffd23f, #f5c04a); color: #050c18;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">DS</div>
+    <h1>Bộ Slide Tella 5 Phút · DS Thương Academy</h1>
+    <p>Nội dung bài giảng nội bộ · Nhập mã PIN để mở.</p>
+    <form id="f">
+      <input id="pin" type="password" inputmode="numeric" placeholder="••••••" maxlength="12" required />
+      <label class="rem"><input id="rem" type="checkbox" checked /><span>Ghi nhớ trên thiết bị này</span></label>
+      <div id="err" class="err" role="alert"></div>
+      <button id="btn" type="submit">Mở nội dung</button>
+    </form>
+  </div>
+  <script>
+    (() => {
+      const ENC = {"v":1,"iter":120000,"salt":"BmbmTicptptrZH7+EEHUtw==","iv":"zI7J+NmbpOSeg0sY","ct":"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"};
+      const SS_KEY = 'dsthuong_pin_ss_v1';
+      const LS_KEY = 'dsthuong_pin_ls_v1';
+      const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+      async function unlock(pin) {
+        const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+        const ak = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(ENC.salt), iterations: ENC.iter, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        const buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(ENC.iv) }, ak, b64(ENC.ct));
+        return new TextDecoder().decode(buf);
+      }
+      function mount(html) {
+        document.open();
+        document.write(html);
+        document.close();
+      }
+      (async () => {
+        const saved = sessionStorage.getItem(SS_KEY) || localStorage.getItem(LS_KEY);
+        if (saved) {
+          try { mount(await unlock(saved)); return; } catch (_) {}
+        }
+      })();
+      document.getElementById('f').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pin = document.getElementById('pin').value.trim();
+        const err = document.getElementById('err'), btn = document.getElementById('btn');
+        err.classList.remove('on');
+        btn.disabled = true; btn.textContent = 'Đang giải mã…';
+        try {
+          const html = await unlock(pin);
+          sessionStorage.setItem(SS_KEY, pin);
+          if (document.getElementById('rem').checked) localStorage.setItem(LS_KEY, pin);
+          mount(html);
+        } catch (_) {
+          err.textContent = 'Mã PIN chưa đúng, anh kiểm tra lại nhé.';
+          err.classList.add('on');
+          btn.disabled = false; btn.textContent = 'Mở nội dung';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
