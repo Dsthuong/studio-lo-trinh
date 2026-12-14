@@ -50,7 +50,7 @@
     <div class="logo">DS</div>
     <h1>Nhắc chữ iPad · bai-02-nghi-dinh-163-90</h1>
     <p>Nội dung bài giảng nội bộ · Nhập mã PIN để mở.</p>
-    <form id="f">
+    <form id="f" onsubmit="return false;">
       <input id="pin" type="password" inputmode="numeric" placeholder="••••••" maxlength="12" required />
       <label class="rem"><input id="rem" type="checkbox" checked /><span>Ghi nhớ trên thiết bị này</span></label>
       <div id="err" class="err" role="alert"></div>
@@ -74,22 +74,29 @@
         document.write(html);
         document.close();
       }
-      (async () => {
-        const saved = sessionStorage.getItem(SS_KEY) || localStorage.getItem(LS_KEY);
-        if (saved) {
-          try { mount(await unlock(saved)); return; } catch (_) {}
-        }
-      })();
+      function getSavedPin() {
+        try { const s = sessionStorage.getItem(SS_KEY); if (s) return s; } catch (_) {}
+        try { return localStorage.getItem(LS_KEY) || ''; } catch (_) { return ''; }
+      }
+      function savePin(pin, remember) {
+        try { sessionStorage.setItem(SS_KEY, pin); } catch (_) {}
+        if (remember) { try { localStorage.setItem(LS_KEY, pin); } catch (_) {} }
+      }
       document.getElementById('f').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const pin = document.getElementById('pin').value.trim();
+        const pin = (document.getElementById('pin').value || '').trim();
         const err = document.getElementById('err'), btn = document.getElementById('btn');
         err.classList.remove('on');
+        if (!pin) return;
+        if (!window.crypto || !window.crypto.subtle) {
+          err.textContent = 'Trình duyệt trong app đang chặn giải mã. Anh bấm ⋮ / biểu tượng la bàn để mở bằng Chrome hoặc Safari nhé.';
+          err.classList.add('on');
+          return;
+        }
         btn.disabled = true; btn.textContent = 'Đang giải mã…';
         try {
           const html = await unlock(pin);
-          sessionStorage.setItem(SS_KEY, pin);
-          if (document.getElementById('rem').checked) localStorage.setItem(LS_KEY, pin);
+          savePin(pin, document.getElementById('rem').checked);
           mount(html);
         } catch (_) {
           err.textContent = 'Mã PIN chưa đúng, anh kiểm tra lại nhé.';
@@ -97,6 +104,12 @@
           btn.disabled = false; btn.textContent = 'Mở nội dung';
         }
       });
+      (async () => {
+        const saved = getSavedPin();
+        if (saved && window.crypto && window.crypto.subtle) {
+          try { mount(await unlock(saved)); return; } catch (_) {}
+        }
+      })();
     })();
   </script>
 </body>
